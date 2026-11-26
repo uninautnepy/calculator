@@ -1,0 +1,636 @@
+@import url("https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap");
+
+*{
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: "Plus Jakarta Sans", sans-serif;
+}
+
+
+body {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: 100vh;
+  overflow-x: hidden;
+  overflow-y: auto;
+  padding: 24px 0;
+  color: #edf7ff;
+  background:
+    radial-gradient(circle at 18% 20%, rgba(104, 170, 255, 0.16) 0 1px, transparent 2px),
+    radial-gradient(circle at 82% 14%, rgba(255, 255, 255, 0.9) 0 1px, transparent 2px),
+    radial-gradient(circle at 72% 68%, rgba(164, 206, 255, 0.75) 0 1px, transparent 2px),
+    radial-gradient(circle at 28% 78%, rgba(255, 255, 255, 0.6) 0 1px, transparent 2px),
+    radial-gradient(ellipse at 50% 115%, #193a72 0%, #07172f 42%, #020713 78%);
+  background-size: 74px 74px, 96px 96px, 62px 62px, 88px 88px, auto;
+}
+
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  z-index: -1;
+  border-radius: 50%;
+}
+
+body::before {
+  width: 330px;
+  height: 330px;
+  right: -175px;
+  top: -115px;
+  background: radial-gradient(circle at 38% 38%, #bddcff 0 8%, #7ba6cf 9% 22%, #31516f 23% 52%, #152c48 53%);
+  box-shadow: 0 0 35px rgba(147, 196, 255, 0.25);
+}
+
+body::after {
+  width: 220px;
+  height: 220px;
+  left: -145px;
+  bottom: -95px;
+  border: 2px solid rgba(119, 186, 255, 0.35);
+  box-shadow:
+    28px 18px 0 -26px #9dc9ff,
+    0 0 60px rgba(71, 139, 212, 0.12);
+}
+
+.mission {
+  display: grid;
+  grid-template-columns: minmax(0, 390px);
+  column-gap: 0;
+  width: min(390px, calc(100vw - 32px));
+  position: relative;
+  margin: auto 0;
+  transition: width 0.55s ease, column-gap 0.55s ease, grid-template-columns 0.55s ease;
+}
+
+.mission-header {
+  grid-column: 1;
+  display: grid;
+  grid-template-columns: 58px minmax(0, 1fr) 42px 18px;
+  align-items: center;
+  gap: clamp(6px, 2.5vw, 12px);
+  margin: 0 8px 12px;
+}
+
+.play-game-btn {
+  width: 42px;
+  height: 42px;
+  border: 1px solid rgba(169, 207, 245, 0.38);
+  border-radius: 50%;
+  padding: 0;
+  color: #fff;
+  background: linear-gradient(145deg, #315d8b, #162d4d);
+  font-size: 1.05rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.28);
+}
+
+.play-game-btn:hover {
+  border-color: #a9d6ff;
+  background: linear-gradient(145deg, #477dac, #203f67);
+  transform: rotate(-8deg);
+}
+
+.mission-mark {
+  position: relative;
+  isolation: isolate;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background:
+    radial-gradient(ellipse at 34% 30%, rgba(233, 249, 255, 0.9) 0 3%, transparent 4%),
+    radial-gradient(ellipse at 68% 63%, #8bc69b 0 10%, transparent 11%),
+    radial-gradient(ellipse at 30% 66%, #78b887 0 13%, transparent 14%),
+    radial-gradient(circle at 35% 30%, #82c9f0, #347cb7 58%, #173c70 100%);
+  box-shadow: inset -8px -8px 14px rgba(4, 17, 43, 0.55), 0 0 18px rgba(126, 183, 255, 0.3);
+}
+
+.mission-mark::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: 76px;
+  height: 25px;
+  left: -11px;
+  top: 16px;
+  border: 2px solid #a9d6ff;
+  border-radius: 50%;
+  transform: rotate(-24deg);
+  box-shadow: 0 0 8px rgba(126, 183, 255, 0.4);
+}
+
+.mission-label {
+  color: #82ace0;
+  font-size: clamp(0.52rem, 1.5vw, 0.62rem);
+  letter-spacing: clamp(0.12em, 0.7vw, 0.24em);
+  font-weight: 800;
+  margin-bottom: 3px;
+}
+
+.mission h1 {
+  font-family: "Orbitron", "Plus Jakarta Sans", sans-serif;
+  font-size: clamp(1rem, 3vw, 1.25rem);
+  letter-spacing: 0.08em;
+}
+
+.signal {
+  width: 8px;
+  height: 8px;
+  border: 1px solid #73dfb3;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+}
+
+.signal span {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #73dfb3;
+  box-shadow: 0 0 8px #73dfb3;
+}
+
+.calculator {
+  background: linear-gradient(145deg, rgba(18, 40, 73, 0.96), rgba(7, 19, 42, 0.98));
+  padding: clamp(12px, 5vw, 22px);
+  border-radius: 28px;
+  border: 1px solid rgba(167, 208, 255, 0.38);
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.48),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 0 0 7px rgba(78, 130, 183, 0.08);
+  transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.calculator:hover {
+  transform: translateY(-2px);
+}
+
+.calculator.upside-down {
+  transform: rotate(180deg);
+}
+
+form input[name="textview"] {
+  width: 100%;
+  height: 78px;
+  background: linear-gradient(180deg, #08101e, #0b1a2b);
+  border: 1px solid #4f759c;
+  border-radius: 12px;
+  color: #9fe1ff;
+  font-family: "Orbitron", monospace;
+  font-size: 1.75rem;
+  font-weight: 700;
+  text-align: right;
+  padding: 0 16px;
+  margin-bottom: 16px;
+  outline: none;
+  box-shadow:
+    inset 0 4px 12px rgba(0, 0, 0, 0.55),
+    0 0 12px rgba(108, 180, 239, 0.08);
+}
+
+.buttons {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: clamp(6px, 2.5vw, 10px);
+}
+
+button {
+  height: 56px;
+  border: 1px solid rgba(169, 207, 245, 0.22);
+  border-radius: 12px;
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: #d9eaff;
+  background: linear-gradient(145deg, #1a3457, #102441);
+  cursor: pointer;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.09),
+    0 4px 0 #091426;
+  transition: 0.12s ease;
+}
+
+button:hover {
+  background: linear-gradient(145deg, #24517a, #17375d);
+  border-color: rgba(169, 207, 245, 0.48);
+}
+
+button:active {
+  transform: translateY(3px);
+  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.3);
+}
+
+.btn-op {
+  color: #071629;
+  background: linear-gradient(145deg, #a9d6ff, #65a3df);
+  border-color: #c8e7ff;
+}
+
+.btn-op:hover {
+  background: linear-gradient(145deg, #cae7ff, #7db7eb);
+}
+
+.btn-clear {
+  color: #fff;
+  background: linear-gradient(145deg, #f18b8b, #a84d64);
+  border-color: #ffb1b1;
+}
+
+.btn-clear:hover {
+  background: linear-gradient(145deg, #ffaaa8, #bd5a70);
+}
+
+.btn-func {
+  background: linear-gradient(145deg, #7d91ad, #415773);
+}
+
+.btn-func:hover {
+  background: linear-gradient(145deg, #91a8c5, #506889);
+}
+
+.btn-equal {
+  grid-row: span 2;
+  height: auto;
+  color: #082218;
+  background: linear-gradient(145deg, #85efbd, #3bbd91);
+  border-color: #b1ffd9;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    0 4px 0 #1a624e;
+}
+
+.btn-equal:hover {
+  background: linear-gradient(145deg, #a4ffd4, #55cca1);
+}
+
+.btn-zero {
+  grid-column: span 2;
+}
+
+.game-modal {
+  grid-column: 2;
+  display: grid;
+  align-self: center;
+  margin-top: 0;
+}
+
+.mission.game-open {
+  grid-template-columns: 390px minmax(280px, 1fr);
+  column-gap: 24px;
+  width: min(820px, calc(100vw - 32px));
+}
+
+.mission.game-open .mission-header {
+  grid-column: 1 / -1;
+}
+
+.mission.game-open .game-modal:not([hidden]) {
+  animation: gamePanelIn 0.45s ease both;
+}
+
+@keyframes gamePanelIn {
+  from {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.game-modal[hidden] {
+  display: none;
+}
+
+.game-panel {
+  position: relative;
+  width: 100%;
+  padding: 20px 20px 18px;
+  text-align: center;
+  border: 1px solid rgba(167, 208, 255, 0.38);
+  border-radius: 20px;
+  background: linear-gradient(145deg, #17345a, #09172d);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35), 0 0 22px rgba(93, 163, 230, 0.12);
+}
+
+.game-panel > .play-game-btn {
+  position: absolute;
+  top: 10px;
+  left: 12px;
+}
+
+.game-panel > .signal {
+  position: absolute;
+  top: 27px;
+  left: 62px;
+}
+
+.game-close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid rgba(169, 207, 245, 0.25);
+  color: #d9eaff;
+  background: #102441;
+  font-size: 1.35rem;
+}
+
+.game-kicker {
+  color: #82ace0;
+  font-size: 0.58rem;
+  letter-spacing: 0.2em;
+  font-weight: 800;
+}
+
+.game-panel h2 {
+  margin-top: 7px;
+  font-family: "Orbitron", "Plus Jakarta Sans", sans-serif;
+  font-size: clamp(1rem, 4vw, 1.15rem);
+  letter-spacing: 0.03em;
+}
+
+.game-instructions {
+  margin-top: 8px;
+  color: #aebfd1;
+  font-size: 0.82rem;
+}
+
+.game-orbit {
+  display: none;
+}
+
+.game-planet {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 32% 30%, #d6efff 0 7%, transparent 8%),
+    repeating-linear-gradient(165deg, transparent 0 11px, rgba(27, 71, 112, 0.35) 12px 16px),
+    radial-gradient(circle at 38% 36%, #82bfe9, #3d77ad 58%, #18365b);
+  box-shadow: 0 0 22px rgba(111, 183, 238, 0.35);
+}
+
+.game-equation {
+  width: min(100%, 260px);
+  height: 48px;
+  margin: 0 auto;
+  display: grid;
+  place-items: center;
+  border: 1px solid #4f759c;
+  border-radius: 12px;
+  color: #9fe1ff;
+  background: #08101e;
+  font-family: "Orbitron", monospace;
+  font-size: 1.45rem;
+  box-shadow: inset 0 4px 12px rgba(0, 0, 0, 0.55);
+}
+
+.game-message {
+  min-height: 24px;
+  margin: 8px 0;
+  color: #b9d7ef;
+  font-size: 0.82rem;
+}
+
+.game-submit {
+  width: 100%;
+  height: 44px;
+  color: #082218;
+  background: linear-gradient(145deg, #85efbd, #3bbd91);
+  border: 1px solid #b1ffd9;
+  box-shadow: 0 4px 0 #1a624e;
+}
+
+@keyframes orbitSpin {
+  to { transform: rotate(360deg); }
+}
+
+.calculator.celebrating {
+  animation: astroRun 2.4s ease-in-out;
+  z-index: 20;
+  position: relative;
+}
+
+.calculator.celebrating::before,
+.calculator.celebrating::after {
+  content: "";
+  position: absolute;
+  z-index: 5;
+  width: 112px;
+  height: 112px;
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0;
+  animation: fireworkBurst 0.95s ease-out 2;
+}
+
+.calculator.celebrating::before {
+  top: -42px;
+  left: -42px;
+  background:
+    radial-gradient(circle at 50% 5%, #ffe66d 0 3px, transparent 4px),
+    radial-gradient(circle at 82% 18%, #ff6b6b 0 3px, transparent 4px),
+    radial-gradient(circle at 96% 50%, #72ddf7 0 3px, transparent 4px),
+    radial-gradient(circle at 78% 83%, #c77dff 0 3px, transparent 4px),
+    radial-gradient(circle at 48% 96%, #7bf1a8 0 3px, transparent 4px),
+    radial-gradient(circle at 17% 78%, #ffad5a 0 3px, transparent 4px),
+    radial-gradient(circle at 5% 48%, #72ddf7 0 3px, transparent 4px),
+    radial-gradient(circle at 20% 18%, #ff6b6b 0 3px, transparent 4px),
+    radial-gradient(circle at 34% 4%, #fff1a8 0 2px, transparent 3px),
+    radial-gradient(circle at 94% 31%, #ff9a9e 0 2px, transparent 3px),
+    radial-gradient(circle at 88% 67%, #a8f0ff 0 2px, transparent 3px),
+    radial-gradient(circle at 63% 93%, #e0b3ff 0 2px, transparent 3px),
+    radial-gradient(circle at 31% 88%, #b7ffc9 0 2px, transparent 3px),
+    radial-gradient(circle at 4% 65%, #ffd0a1 0 2px, transparent 3px),
+    radial-gradient(circle at 3% 32%, #a8f0ff 0 2px, transparent 3px),
+    radial-gradient(circle at 66% 8%, #ffb3cf 0 2px, transparent 3px);
+}
+
+.calculator.celebrating::after {
+  right: -42px;
+  bottom: -42px;
+  background:
+    radial-gradient(circle at 50% 5%, #72ddf7 0 3px, transparent 4px),
+    radial-gradient(circle at 82% 18%, #ffe66d 0 3px, transparent 4px),
+    radial-gradient(circle at 96% 50%, #7bf1a8 0 3px, transparent 4px),
+    radial-gradient(circle at 78% 83%, #ff6b6b 0 3px, transparent 4px),
+    radial-gradient(circle at 48% 96%, #c77dff 0 3px, transparent 4px),
+    radial-gradient(circle at 17% 78%, #72ddf7 0 3px, transparent 4px),
+    radial-gradient(circle at 5% 48%, #ffad5a 0 3px, transparent 4px),
+    radial-gradient(circle at 20% 18%, #7bf1a8 0 3px, transparent 4px),
+    radial-gradient(circle at 34% 4%, #a8f0ff 0 2px, transparent 3px),
+    radial-gradient(circle at 94% 31%, #fff1a8 0 2px, transparent 3px),
+    radial-gradient(circle at 88% 67%, #b7ffc9 0 2px, transparent 3px),
+    radial-gradient(circle at 63% 93%, #ffb3cf 0 2px, transparent 3px),
+    radial-gradient(circle at 31% 88%, #e0b3ff 0 2px, transparent 3px),
+    radial-gradient(circle at 4% 65%, #a8f0ff 0 2px, transparent 3px),
+    radial-gradient(circle at 3% 32%, #ffd0a1 0 2px, transparent 3px),
+    radial-gradient(circle at 66% 8%, #fff1a8 0 2px, transparent 3px);
+  animation-delay: 0.3s;
+}
+
+@keyframes fireworkBurst {
+  0% {
+    transform: scale(0.15) rotate(0deg);
+    opacity: 0;
+  }
+  18% {
+    opacity: 1;
+  }
+  75% {
+    transform: scale(1.05) rotate(24deg);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1.45) rotate(42deg);
+    opacity: 0;
+  }
+}
+
+@keyframes astroRun {
+  0% { transform: translate(0, 0) rotate(0deg); }
+  12% { transform: translate(-90px, -80px) rotate(-12deg); }
+  24% { transform: translate(60px, -130px) rotate(10deg); }
+  36% { transform: translate(105px, -35px) rotate(-8deg); }
+  48% { transform: translate(-75px, -95px) rotate(12deg); }
+  60% { transform: translate(90px, 35px) rotate(-10deg); }
+  72% { transform: translate(-55px, -55px) rotate(8deg); }
+  84% { transform: translate(35px, -20px) rotate(-5deg); }
+  100% { transform: translate(0, 0) rotate(0deg); }
+}
+
+@media (max-width: 760px) {
+  .mission {
+    grid-template-columns: minmax(0, 390px);
+    width: min(390px, calc(100vw - 32px));
+  }
+
+  .mission.game-open {
+    grid-template-columns: minmax(0, 390px);
+    width: min(390px, calc(100vw - 32px));
+  }
+
+  .mission-header,
+  .mission.game-open .mission-header {
+    grid-column: 1;
+  }
+
+  .game-modal,
+  .mission.game-open .game-modal {
+    grid-column: 1;
+    margin-top: 14px;
+  }
+}
+
+@media (max-width: 420px) {
+  .mission-header {
+    grid-template-columns: 48px minmax(0, 1fr) 38px 8px;
+    gap: 8px;
+    margin-inline: 4px;
+  }
+
+  .mission-mark {
+    width: clamp(40px, 12vw, 48px);
+    height: clamp(40px, 12vw, 48px);
+  }
+
+  .mission-mark::before {
+    width: 64px;
+    height: 21px;
+    left: -8px;
+    top: 13px;
+  }
+
+  .play-game-btn {
+    width: 38px;
+    height: 38px;
+  }
+
+  .calculator {
+    border-radius: 22px;
+  }
+
+  form input[name="textview"] {
+    height: 68px;
+    font-size: clamp(1.25rem, 7vw, 1.75rem);
+    padding: 0 12px;
+  }
+
+  button {
+    height: clamp(44px, 13vw, 56px);
+    font-size: clamp(1rem, 4.5vw, 1.2rem);
+  }
+
+  .game-panel {
+    padding: 20px 14px 16px;
+  }
+}
+
+@media (max-width: 320px) {
+  .mission-header {
+    grid-template-columns: 40px minmax(0, 1fr) 34px 8px;
+    gap: 6px;
+    margin-inline: 2px;
+  }
+
+  .mission-mark {
+    width: 40px;
+    height: 40px;
+  }
+
+  .mission-mark::before {
+    width: 54px;
+    height: 18px;
+    left: -7px;
+    top: 11px;
+  }
+
+  .mission-label {
+    letter-spacing: 0.1em;
+  }
+
+  .mission h1 {
+    font-size: 0.9rem;
+    letter-spacing: 0.04em;
+  }
+
+  .play-game-btn {
+    width: 34px;
+    height: 34px;
+  }
+
+  .calculator {
+    padding: 12px;
+  }
+
+  .buttons {
+    gap: 6px;
+  }
+}
+
+@media (max-height: 620px) {
+  .mission-header {
+    margin-bottom: 6px;
+  }
+
+  .mission-mark {
+    width: clamp(40px, 12vw, 48px);
+    height: clamp(40px, 12vw, 48px);
+  }
+
+  form input[name="textview"] {
+    height: 64px;
+  }
+
+  button {
+    height: 48px;
+  }
+
+  .calculator {
+    padding: clamp(12px, 5vw, 18px);
+  }
+}

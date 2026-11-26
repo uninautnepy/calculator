@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+    <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="design.css" />
+    <title>Calculator</title>
+    </head>
+    <body>
+    <main class="mission">
+        <header class="mission-header">
+            <div class="mission-mark" aria-hidden="true">
+            </div>
+            <div class="mission-title">
+                <p class="mission-label">MISSION CONTROL</p>
+                <h1>ASTRO CALCU</h1>
+            </div>
+            <button type="button" class="play-game-btn" onclick="openGame()" aria-label="Play a game" title="Play a game">🎮</button>
+            <div class="signal" aria-label="Signal online"><span></span></div>
+        </header>
+
+        <div class="calculator">
+        <form name="form1">
+            <input type="text" name="textview" readonly aria-label="Calculation result" />
+        </form>
+        <section class="buttons" aria-label="Calculator buttons">
+        <button type="button" class="btn-clear" onclick="clearScreen()">C</button>
+        <button type="button" class="btn-func" onclick="backspace()">⌫</button>
+        <button type="button" class="btn-op" onclick="insert('/')">/</button>
+        <button type="button" class="btn-op" onclick="insert('*')">×</button>
+
+
+        <button type="button" onclick="insert('7')">7</button>
+        <button type="button" onclick="insert('8')">8</button>
+        <button type="button" onclick="insert('9')">9</button>
+        <button type="button" class="btn-op" onclick="insert('-')">-</button>
+
+
+        <button type="button" onclick="insert('4')">4</button>
+        <button type="button" onclick="insert('5')">5</button>
+        <button type="button" onclick="insert('6')">6</button>
+        <button type="button" class="btn-op" onclick="insert('+')">+</button>
+
+
+        <button type="button" onclick="insert('1')">1</button>
+        <button type="button" onclick="insert('2')">2</button>
+        <button type="button" onclick="insert('3')">3</button>
+        <button type="button" class="btn-equal" onclick="equal()">=</button>
+
+
+        <button type="button" class="btn-zero" onclick="insert('0')">0</button>
+        <button type="button" onclick="insert('.')">.</button>
+        </section>
+        </div>
+        <section class="game-modal" id="gameModal" role="region" aria-labelledby="gameTitle" hidden>
+            <div class="game-panel">
+                <button type="button" class="game-close" onclick="closeGame()" aria-label="Close game">×</button>
+                <p class="game-kicker">SECTOR 07 · MATH CHALLENGE</p>
+                <h2 id="gameTitle">Solve the Equation</h2>
+                <p class="game-instructions">Use the calculator, then press =.</p>
+                <div class="game-orbit" aria-hidden="true">
+                    <div class="game-planet"></div>
+                </div>
+                <div id="gameEquation" class="game-equation">7 + 5</div>
+                <p id="gameMessage" class="game-message" aria-live="polite">Type the answer on the calculator.</p>
+                <button type="button" class="game-submit" onclick="nextEquation()">NEW EQUATION</button>
+            </div>
+        </section>
+    </main>
+
+
+    <script src="other.js"></script>
+</body>
+</html>
